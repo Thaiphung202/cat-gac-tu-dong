@@ -5402,19 +5402,15 @@ body[data-fx="pkkq"]       { --neon-1:#1d4ed8; --neon-2:#eab308; filter:contrast
     }
   }
   window.switchPage = switchPage;
-  window.renderAdminUsersList = renderAdminUsersList;
-  window.renderSchedule = renderSchedule;
-  window.renderRoster = renderRoster;
-  window.renderPw = renderPw;
-  window.renderPosts = renderPosts;
-  window.renderShifts = renderShifts;
-  window.renderVirts = renderVirts;
-  window.renderGeneral = renderGeneral;
-  window.renderSettings = renderSettings;
-  window.saveState = saveState;
-  window.generate = generate;
-  window.toast = toast;
-  try { Object.defineProperty(window, 'S', { get: () => S, set: (v) => { S = v; }, configurable: true }); } catch(_e) {}
+  try { window.renderAdminUsersList = (typeof renderAdminUsersList === 'function') ? renderAdminUsersList : null; } catch(_e) {}
+  try { window.renderSchedule = (typeof renderSchedule === 'function') ? renderSchedule : null; } catch(_e) {}
+  try { window.renderRoster = (typeof renderRoster === 'function') ? renderRoster : null; } catch(_e) {}
+  try { window.renderPw = (typeof renderPw === 'function') ? renderPw : null; } catch(_e) {}
+  try { window.renderSettings = (typeof renderSettings === 'function') ? renderSettings : null; } catch(_e) {}
+  try { window.saveState = (typeof saveState === 'function') ? saveState : null; } catch(_e) {}
+  try { window.generate = (typeof generate === 'function') ? generate : null; } catch(_e) {}
+  try { window.toast = (typeof toast === 'function') ? toast : null; } catch(_e) {}
+  try { Object.defineProperty(window, 'S', { get: () => (typeof S !== 'undefined' ? S : undefined), set: (v) => { try { S = v; } catch(_e) {} }, configurable: true }); } catch(_e) {}
 
   function updateBadges() {
     $('sbUnit').textContent = S.unit;
@@ -10386,16 +10382,10 @@ document.addEventListener('click', (e) => {
     document.querySelectorAll('#configTabs button[data-cfg]').forEach(b => {
       b.classList.toggle('active', b.dataset.cfg === target);
     });
-    document.querySelectorAll('#page-config .v3-wf-step').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.wfGo === target);
-    });
     // Trigger lazy renders when switching tabs
     if (target === 'roster' && typeof renderRoster === 'function') renderRoster();
     if (target === 'pw' && typeof renderPw === 'function') renderPw();
-    if (target === 'posts' && typeof renderPosts === 'function') renderPosts();
-    if (target === 'shifts' && typeof renderShifts === 'function') renderShifts();
-    if (target === 'virts' && typeof renderVirts === 'function') renderVirts();
-    if (target === 'general' && typeof renderGeneral === 'function') renderGeneral();
+    if (['posts','shifts','virts','general'].includes(target) && typeof window.renderSettings === 'function') window.renderSettings();
     if (target === 'colors' && typeof window.renderV11Customizer === 'function') window.renderV11Customizer();
   }
   window.showV3ConfigTab = showConfigTab;
