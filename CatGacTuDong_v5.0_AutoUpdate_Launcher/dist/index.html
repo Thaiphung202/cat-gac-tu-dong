@@ -16,7 +16,7 @@
 <meta http-equiv="Expires" content="0">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cắt Gác Tự Động v3.0</title>
+<title>Cắt Gác Tự Động v3.0.3</title>
 <style>
 :root{
   --navy-950:#060e1a;
@@ -2631,6 +2631,40 @@ body.trial-hard-locked #appShell {
 }
 #page-config .subtabs button { font-weight: 700; font-size: 12.5px; }
 </style>
+<style>
+/* === v3.0.1: Full CSS rules for ALL 30 APP_FX presets === */
+body[data-fx="silver"]     { --neon-1:#cbd5e1; --neon-2:#64748b; filter:grayscale(.15) brightness(1.04) contrast(1.03); }
+body[data-fx="gold"]       { --neon-1:#f59e0b; --neon-2:#fb7185; filter:sepia(.16) saturate(1.18) brightness(1.02); }
+body[data-fx="aurora"]     { --neon-1:#38bdf8; --neon-2:#a855f7; filter:saturate(1.06); }
+body[data-fx="arctic"]     { --neon-1:#67e8f9; --neon-2:#93c5fd; filter:hue-rotate(-14deg) saturate(1.12) brightness(1.05); }
+body[data-fx="nightsky"]   { --neon-1:#3b82f6; --neon-2:#1e3a8a; filter:brightness(.93) contrast(1.12) saturate(1.08); }
+body[data-fx="deepsea"]    { --neon-1:#0284c7; --neon-2:#0f766e; filter:hue-rotate(-22deg) brightness(.94) contrast(1.10); }
+body[data-fx="aurorapink"] { --neon-1:#f472b6; --neon-2:#c084fc; filter:hue-rotate(28deg) saturate(1.22); }
+body[data-fx="auroracyan"] { --neon-1:#22d3ee; --neon-2:#34d399; filter:hue-rotate(-28deg) saturate(1.22); }
+body[data-fx="cyber"]      { --neon-1:#06b6d4; --neon-2:#e879f9; filter:saturate(1.28) contrast(1.08); }
+body[data-fx="violetglow"] { --neon-1:#a78bfa; --neon-2:#7c3aed; filter:hue-rotate(18deg) saturate(1.18); }
+body[data-fx="ocean"]      { --neon-1:#0ea5e9; --neon-2:#14b8a6; filter:hue-rotate(-18deg) saturate(1.10); }
+body[data-fx="tech"]       { --neon-1:#38bdf8; --neon-2:#2dd4bf; filter:contrast(1.09) saturate(1.14); }
+body[data-fx="crimson"]    { --neon-1:#ef4444; --neon-2:#f97316; filter:hue-rotate(120deg) saturate(1.12); }
+body[data-fx="sunset"]     { --neon-1:#fb923c; --neon-2:#ec4899; filter:sepia(.20) hue-rotate(-12deg) saturate(1.22); }
+body[data-fx="frost"]      { --neon-1:#e2e8f0; --neon-2:#bae6fd; filter:brightness(1.07) contrast(.97) saturate(.88); }
+body[data-fx="forest"]     { --neon-1:#22c55e; --neon-2:#15803d; filter:hue-rotate(-65deg) saturate(1.14); }
+body[data-fx="aqua"]       { --neon-1:#06b6d4; --neon-2:#3b82f6; filter:hue-rotate(-25deg) brightness(1.04) saturate(1.18); }
+body[data-fx="storm"]      { --neon-1:#64748b; --neon-2:#334155; filter:grayscale(.35) brightness(.92) contrast(1.15); }
+body[data-fx="amberfx"]    { --neon-1:#fbbf24; --neon-2:#d97706; filter:sepia(.25) saturate(1.24); }
+body[data-fx="emerald"]    { --neon-1:#10b981; --neon-2:#34d399; filter:hue-rotate(-55deg) saturate(1.20); }
+body[data-fx="galaxy"]     { --neon-1:#818cf8; --neon-2:#f472b6; filter:hue-rotate(24deg) contrast(1.10) saturate(1.22); }
+body[data-fx="pearl"]      { --neon-1:#f8fafc; --neon-2:#cbd5e1; filter:brightness(1.06) saturate(.82); }
+body[data-fx="crystal"]    { --neon-1:#7dd3fc; --neon-2:#e0f2fe; filter:brightness(1.06) contrast(1.04); }
+body[data-fx="rainbow"]    { --neon-1:#ec4899; --neon-2:#22d3ee; filter:saturate(1.38) contrast(1.06); }
+body[data-fx="wave"]       { --neon-1:#0ea5e9; --neon-2:#6366f1; filter:hue-rotate(-10deg) saturate(1.15); }
+body[data-fx="lite"]       { filter:none; }
+body[data-fx="lite"] .aurora-layer, body[data-fx="lite"] #bgParticles { display:none !important; }
+body[data-fx="nebula"]     { --neon-1:#c084fc; --neon-2:#38bdf8; filter:hue-rotate(15deg) brightness(.96) saturate(1.24); }
+body[data-fx="matcha"]     { --neon-1:#84cc16; --neon-2:#22c55e; filter:hue-rotate(-78deg) saturate(1.02) brightness(1.03); }
+body[data-fx="sat"]        { --neon-1:#2563eb; --neon-2:#0ea5e9; filter:saturate(1.10) contrast(1.06); }
+body[data-fx="pkkq"]       { --neon-1:#1d4ed8; --neon-2:#eab308; filter:contrast(1.05) saturate(1.08); }
+</style>
 </head>
 <body>
 <div id="motionAurora" aria-hidden="true">
@@ -2905,7 +2939,7 @@ body.trial-hard-locked #appShell {
         <button class="btn btn-sm" id="btnBackup">Sao lưu</button>
         <button class="btn btn-sm" id="btnRestore">Khôi phục</button>
       </div>
-      <button class="btn btn-sm btn-block" id="btnCheckUpdate" style="margin-top:4px;font-size:11.5px"><svg class="upd-tech-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px"><path d="M12 2.2 20 6.8v10.4L12 21.8 4 17.2V6.8L12 2.2z" stroke-opacity=".55"/><path d="M12 7.2v6.6"/><polyline points="9.1 11.4 12 14.3 14.9 11.4"/><path d="M8.4 16.8h7.2" stroke-opacity=".85"/></svg>Kiểm tra cập nhật (v3.0)</button>
+      <button class="btn btn-sm btn-block" id="btnCheckUpdate" style="margin-top:4px;font-size:11.5px"><svg class="upd-tech-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px"><path d="M12 2.2 20 6.8v10.4L12 21.8 4 17.2V6.8L12 2.2z" stroke-opacity=".55"/><path d="M12 7.2v6.6"/><polyline points="9.1 11.4 12 14.3 14.9 11.4"/><path d="M8.4 16.8h7.2" stroke-opacity=".85"/></svg>Kiểm tra cập nhật (v3.0.3)</button>
       <a class="sb-support" href="tel:0865277314" title="Liên hệ hỗ trợ / nâng cấp Premium">☎ Hỗ trợ: 0865.277.314</a>
       <div class="user-chip">
         <div class="avatar" id="uAvatar">AD</div>
@@ -3020,15 +3054,6 @@ body.trial-hard-locked #appShell {
 
     <!-- PAGE: SCHEDULE -->
     <section id="page-schedule">
-      <div class="v3-wf-bar no-print" id="v3WorkflowBarSched">
-        <button type="button" class="v3-wf-step" data-wf-go="posts"><span class="v3-wf-num">1</span> Vọng gác (đơn, đôi...)</button>
-        <span class="v3-wf-arrow">→</span>
-        <button type="button" class="v3-wf-step" data-wf-go="shifts"><span class="v3-wf-num">2</span> Ca gác (thời gian)</button>
-        <span class="v3-wf-arrow">→</span>
-        <button type="button" class="v3-wf-step" data-wf-go="roster"><span class="v3-wf-num">3</span> DS lớp Excel &amp; UT1/UT2/CB</button>
-        <span class="v3-wf-arrow">→</span>
-        <button type="button" class="v3-wf-step is-active" data-wf-go="schedule"><span class="v3-wf-num">4</span> Lịch gác (chỉnh sửa &amp; lưu)</button>
-      </div>
       <div class="v3-range-bar no-print" id="v3RangeBar">
         <b>Cắt lịch chuẩn ngày:</b>
         <label>Từ <input type="date" id="v3StartDate"></label>
@@ -3291,12 +3316,12 @@ body.trial-hard-locked #appShell {
         <div class="gd-main" id="gdMain">
           <div class="gd-hero">
             <div>
-              <div style="font-size:11px;font-weight:800;letter-spacing:.1em;opacity:.9">TÀI LIỆU A – Z • PHIÊN BẢN v2.5</div>
+              <div style="font-size:11px;font-weight:800;letter-spacing:.1em;opacity:.9">TÀI LIỆU A – Z • PHIÊN BẢN v3.0</div>
               <h2>Hướng dẫn sử dụng Cắt Gác Tự Động</h2>
-              <div style="font-size:13.2px;opacity:.92;max-width:640px">Đọc lần lượt 12 phần ngắn gọn dưới đây để tự đăng nhập, nhập quân số, cài đặt vọng gác, lập lịch tự động, xử lý báo vắng và in bảng gác A4 chuẩn đẹp.</div>
+              <div style="font-size:13.2px;opacity:.92;max-width:640px">Bản v3.0: Gộp 7 mục cấu hình vào tab Dữ liệu & Cấu hình (Vọng gác, Ca gác, Quân số Excel UT1/UT2/CB lớp, Mật khẩu, Người ảo, Tùy chỉnh, Đơn vị), Cài đặt gọn còn Tài khoản & Bảo mật, dữ liệu lưu cục bộ 100%, dùng thử 24h tự động.</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-sm" id="guideGoRoster" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)">Mở Quân số</button>
+              <button type="button" class="btn btn-sm" id="guideGoRoster" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)">Mở Dữ liệu &amp; Cấu hình</button>
               <button type="button" class="btn btn-sm" id="guideGoSched" style="background:#fff;color:#1d4ed8;border:none;font-weight:800">Mở Lịch gác</button>
             </div>
           </div>
@@ -3319,7 +3344,7 @@ body.trial-hard-locked #appShell {
               <table class="gd-tbl">
                 <thead><tr><th>Trạng thái đồng bộ</th><th>Ý nghĩa</th><th>Bạn cần làm gì?</th></tr></thead>
                 <tbody>
-                  <tr><td><b>Đã đồng bộ Cloud</b></td><td>Dữ liệu đã lưu an toàn lên máy chủ đám mây.</td><td>Yên tâm làm việc hoặc thoát ứng dụng.</td></tr>
+                  <tr><td><b>Lưu cục bộ • Bảo mật nội bộ</b></td><td>Toàn bộ quân số, vọng gác, lịch gác & mật khẩu chỉ lưu trên máy cá nhân (Admin không xem được).</td><td>Yên tâm làm việc hoặc thoát ứng dụng.</td></tr>
                   <tr><td><b>Đang lưu</b></td><td>Hệ thống đang đẩy thay đổi mới lên Cloud.</td><td>Chờ vài giây, chưa nên tắt máy vội.</td></tr>
                   <tr><td><b>Lưu cục bộ</b></td><td>Đang mất mạng hoặc chưa đăng nhập Cloud, dữ liệu lưu tạm trên máy.</td><td>Kiểm tra Internet để phần mềm đồng bộ lại.</td></tr>
                   <tr><td><b>Chưa lưu được</b></td><td>Lỗi mạng hoặc phiên đăng nhập hết hạn.</td><td>Nhấn <b>Ctrl+S</b> thử lại, hoặc xuất JSON sao lưu trước khi tải lại trang.</td></tr>
@@ -3784,7 +3809,6 @@ body.trial-hard-locked #appShell {
               <option value="admin">Admin</option>
               <option value="manager">Premium</option>
               <option value="editor">Standard</option>
-              <option value="viewer">Chỉ xem lịch</option>
             </select>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -3928,15 +3952,6 @@ body.trial-hard-locked #appShell {
 
     <!-- PAGE: DỮ LIỆU & CẤU HÌNH (v3.0 BIG TAB: 7 SCIENTIFIC SUB-TABS) -->
     <section id="page-config" class="hidden">
-      <div class="v3-wf-bar">
-        <button type="button" class="v3-wf-step" data-wf-go="posts"><span class="v3-wf-num">1</span> Vọng gác (đơn, đôi...)</button>
-        <span class="v3-wf-arrow">→</span>
-        <button type="button" class="v3-wf-step" data-wf-go="shifts"><span class="v3-wf-num">2</span> Ca gác (thời gian)</button>
-        <span class="v3-wf-arrow">→</span>
-        <button type="button" class="v3-wf-step" data-wf-go="roster"><span class="v3-wf-num">3</span> DS lớp Excel &amp; UT1/UT2/CB</button>
-        <span class="v3-wf-arrow">→</span>
-        <button type="button" class="v3-wf-step" data-wf-go="schedule"><span class="v3-wf-num">4</span> Lịch gác (chỉnh sửa &amp; lưu)</button>
-      </div>
       <div class="card">
         <div class="subtabs" id="configTabs">
           <button type="button" data-cfg="posts" class="active">1. Vọng gác</button>
@@ -4209,7 +4224,7 @@ body.trial-hard-locked #appShell {
 <input type="file" id="rosterFolderIn" webkitdirectory directory multiple class="hidden">
 <input type="file" id="jsonFileIn" accept=".json,application/json" class="hidden">
 <div class="toasts" id="toasts"></div>
-<div class="ver-badge">v3.0 • Admin</div>
+<div class="ver-badge">v3.0.3 • Admin</div>
 
 <!-- v1.0 Splash Intro Overlay -->
 <div id="appSplash" title="Bấm để bỏ qua">
@@ -4606,7 +4621,7 @@ body.trial-hard-locked #appShell {
 
 
   // ---------- RBAC v3.0 & SECURITY STATE ----------
-  const ALL_ROLES = ['super_admin','admin','manager','editor','viewer'];
+  const ALL_ROLES = ['super_admin','admin','manager','editor'];
   const ROLE_LABELS = {
     super_admin:'Super Admin (Chủ hệ thống)',
     admin:'Admin (Quản trị đơn vị)',
@@ -5260,7 +5275,7 @@ body.trial-hard-locked #appShell {
     return { miss, kmiss, virt };
   }
 
-  function generate(forceReset = false) {
+  function generate(forceReset = false, exactOnly = false) {
     const cols = S.posts.filter(p => p.n.trim()).map(p => ({...p, g:p.g.trim()||'KHÁC', n:p.n.trim()}));
     if (!cols.length) { switchPage('settings'); toast('Hãy thêm ít nhất 1 vọng gác.', 'warn'); return; }
     if (!S.roster.some(r => r.n.trim())) { switchPage('roster'); toast('Hãy nhập quân số trước.', 'warn'); return; }
@@ -5286,7 +5301,7 @@ body.trial-hard-locked #appShell {
       slots: [...N.map(t=>({t,k:'n'})), ...D.map(t=>({t,k:'d'}))].map(({t,k}) => ({ t:`${fmtT(t[0])} – ${fmtT(t[1])}`, k, kt:!!t[2], c:{}, vc:{}, ktg:'' }))
     }));
     const tks = new Set(targetKeys);
-    S.rec = S.rec.filter(r => !tks.has(r.key)).concat(newRecs).sort((a,b) => a.key<b.key?-1:1);
+    S.rec = exactOnly ? newRecs.sort((a,b) => a.key<b.key?-1:1) : S.rec.filter(r => !tks.has(r.key)).concat(newRecs).sort((a,b) => a.key<b.key?-1:1);
     const res = buildSchedule(newRecs, false);
     saveState(); activeDayKey='ALL'; switchPage('schedule');
     const keptCnt = keys.length - targetKeys.length;
@@ -5387,6 +5402,15 @@ body.trial-hard-locked #appShell {
     }
   }
   window.switchPage = switchPage;
+  try { window.renderAdminUsersList = (typeof renderAdminUsersList === 'function') ? renderAdminUsersList : null; } catch(_e) {}
+  try { window.renderSchedule = (typeof renderSchedule === 'function') ? renderSchedule : null; } catch(_e) {}
+  try { window.renderRoster = (typeof renderRoster === 'function') ? renderRoster : null; } catch(_e) {}
+  try { window.renderPw = (typeof renderPw === 'function') ? renderPw : null; } catch(_e) {}
+  try { window.renderSettings = (typeof renderSettings === 'function') ? renderSettings : null; } catch(_e) {}
+  try { window.saveState = (typeof saveState === 'function') ? saveState : null; } catch(_e) {}
+  try { window.generate = (typeof generate === 'function') ? generate : null; } catch(_e) {}
+  try { window.toast = (typeof toast === 'function') ? toast : null; } catch(_e) {}
+  try { Object.defineProperty(window, 'S', { get: () => (typeof S !== 'undefined' ? S : undefined), set: (v) => { try { S = v; } catch(_e) {} }, configurable: true }); } catch(_e) {}
 
   function updateBadges() {
     $('sbUnit').textContent = S.unit;
@@ -6640,7 +6664,7 @@ body.trial-hard-locked #appShell {
           const _uObj = (sbUsersCache || []).find(x => x.id === id);
           const _patchBody = { status: st, updated_at: new Date().toISOString() };
           let _autoTrial = false;
-          if (st === 'approved' && _uObj && !['admin','super_admin'].includes(_uObj.role) && !_uObj.trial_used && !_uObj.trial_ends_at) {
+          if (st === 'approved' && (!_uObj || !['admin','super_admin'].includes(_uObj.role)) && !(_uObj && (_uObj.trial_used || _uObj.trial_ends_at))) {
             let baseMs = Date.now();
             try {
               const sNow = await sbFetch('/rest/v1/rpc/get_server_now', { method: 'POST', body: '{}' });
@@ -6657,7 +6681,7 @@ body.trial-hard-locked #appShell {
             method:'PATCH', headers:{'Prefer':'return=minimal'},
             body: JSON.stringify(_patchBody),
           });
-          toast(_autoTrial ? '✓ Đã duyệt & tự động kích hoạt dùng thử Premium 24 giờ!' : (st==='approved' ? 'Đã chấp nhận tài khoản!' : 'Đã khóa quyền tài khoản.'));
+          toast(_autoTrial ? '✓ Đã duyệt & tự động kích hoạt DÙNG THỬ 24 GIỜ! Hết 24h sẽ tự khóa yêu cầu Standard/Premium.' : (st==='approved' ? 'Đã chấp nhận tài khoản!' : 'Đã khóa quyền tài khoản.'));
           fetchCloudUsers();
         } else if (br) {
           const [id, role] = br.dataset.role.split(':');
@@ -8816,39 +8840,72 @@ body.trial-hard-locked #appShell {
   function renderCalPopover(year, month) {
     const pop = document.getElementById('calPopover');
     if (!pop) return;
+    const _S = window.S;
     const keys = new Set(getRecKeys());
     const ak = (typeof activeDayKey !== 'undefined') ? activeDayKey : 'ALL';
     const first = new Date(year, month, 1);
-    const startDow = (first.getDay() + 6) % 7; // Mon=0
+    const startDow = (first.getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const pad = n => String(n).padStart(2, '0');
+    const addD = (iso, n) => {
+      const dt = new Date(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10)+n);
+      return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+    };
+    const rStart = (_S && _S.start) || '';
+    const rDays = Math.min(31, Math.max(1, parseInt((_S && _S.days) || 7, 10) || 7));
+    const rEnd = rStart ? addD(rStart, rDays - 1) : '';
     let cells = ['T2','T3','T4','T5','T6','T7','CN'].map(d => `<div class="cal-dow">${d}</div>`).join('');
     for (let i = 0; i < startDow; i++) cells += '<div></div>';
     for (let d = 1; d <= daysInMonth; d++) {
       const k = `${year}-${pad(month + 1)}-${pad(d)}`;
       const has = keys.has(k);
       const act = ak === k;
-      cells += `<button type="button" class="cal-day-btn${has?' has-rec':''}${act?' is-active':''}" data-cal-key="${k}"${has?'':' disabled'}>${d}</button>`;
+      const inRange = rStart && k >= rStart && k <= rEnd;
+      cells += `<button type="button" class="cal-day-btn${has?' has-rec':' is-empty'}${inRange?' is-in-range':''}${act?' is-active':''}" data-cal-key="${k}" title="${has?'Xem lịch ngày này':'Chưa có lịch — bấm để đặt Ngày bắt đầu'}">${d}</button>`;
     }
+    const curY = new Date().getFullYear();
+    const years = [];
+    for (let y = Math.min(curY - 2, year); y <= Math.max(curY + 8, year); y++) years.push(y);
     pop.innerHTML = `<div class="cal-pop-head">
-      <button type="button" class="btn btn-sm" id="calPrevM">‹</button>
-      <span>Tháng ${month + 1}/${year}</span>
-      <button type="button" class="btn btn-sm" id="calNextM">›</button>
-    </div><div class="cal-grid">${cells}</div>`;
-    pop.querySelector('#calPrevM').onclick = () => {
-      const nm = month === 0 ? 11 : month - 1, ny = month === 0 ? year - 1 : year;
-      renderCalPopover(ny, nm);
-    };
-    pop.querySelector('#calNextM').onclick = () => {
-      const nm = month === 11 ? 0 : month + 1, ny = month === 11 ? year + 1 : year;
-      renderCalPopover(ny, nm);
-    };
+      <button type="button" class="btn btn-sm" id="calPrevM" title="Tháng trước">‹</button>
+      <div class="cal-pop-selects">
+        <select id="calMonthSel">${Array.from({length:12},(_,i)=>`<option value="${i}"${i===month?' selected':''}>Tháng ${i+1}</option>`).join('')}</select>
+        <select id="calYearSel">${years.map(y=>`<option value="${y}"${y===year?' selected':''}>${y}</option>`).join('')}</select>
+      </div>
+      <button type="button" class="btn btn-sm" id="calNextM" title="Tháng sau">›</button>
+    </div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-pop-foot">
+      <button type="button" class="btn btn-sm" id="calGoToday">Hôm nay</button>
+      <button type="button" class="btn btn-sm" id="calPickAll">Tất cả</button>
+      <button type="button" class="btn btn-sm" id="calSet7">7 ngày</button>
+      <button type="button" class="btn btn-sm" id="calSet14">14 ngày</button>
+    </div>`;
+    pop.querySelector('#calPrevM').onclick = (e) => { e.stopPropagation(); renderCalPopover(month===0?year-1:year, month===0?11:month-1); };
+    pop.querySelector('#calNextM').onclick = (e) => { e.stopPropagation(); renderCalPopover(month===11?year+1:year, month===11?0:month+1); };
+    pop.querySelector('#calMonthSel').onchange = (e) => { e.stopPropagation(); renderCalPopover(year, +e.target.value); };
+    pop.querySelector('#calYearSel').onchange = (e) => { e.stopPropagation(); renderCalPopover(+e.target.value, month); };
+    pop.querySelector('#calGoToday').onclick = (e) => { e.stopPropagation(); const t=new Date(); renderCalPopover(t.getFullYear(), t.getMonth()); };
+    pop.querySelector('#calPickAll').onclick = (e) => { e.stopPropagation(); if (typeof activeDayKey!=='undefined') activeDayKey='ALL'; pop.classList.add('hidden'); if (typeof window.renderSchedule==='function') window.renderSchedule(); syncCalUi(); };
+    pop.querySelector('#calSet7').onclick = (e) => { e.stopPropagation(); if (_S) { _S.days=7; } const dn=document.getElementById('v3DaysNum'); if (dn) dn.value=7; const gd=document.getElementById('gDays'); if (gd) gd.value=7; if (typeof window.saveState==='function') window.saveState(); renderCalPopover(year, month); if (typeof window.toast==='function') window.toast('Đã đặt khoảng 7 ngày — bấm "Cắt đúng N ngày" để áp dụng'); };
+    pop.querySelector('#calSet14').onclick = (e) => { e.stopPropagation(); if (_S) { _S.days=14; } const dn=document.getElementById('v3DaysNum'); if (dn) dn.value=14; const gd=document.getElementById('gDays'); if (gd) gd.value=14; if (typeof window.saveState==='function') window.saveState(); renderCalPopover(year, month); if (typeof window.toast==='function') window.toast('Đã đặt khoảng 14 ngày — bấm "Cắt đúng N ngày" để áp dụng'); };
     pop.querySelectorAll('button[data-cal-key]').forEach(btn => {
-      btn.onclick = () => {
-        if (typeof activeDayKey !== 'undefined') activeDayKey = btn.dataset.calKey;
-        pop.classList.add('hidden');
-        if (typeof renderSchedule === 'function') renderSchedule();
-        syncCalUi();
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const k = btn.dataset.calKey;
+        if (keys.has(k)) {
+          if (typeof activeDayKey !== 'undefined') activeDayKey = k;
+          pop.classList.add('hidden');
+          if (typeof window.renderSchedule === 'function') window.renderSchedule();
+          syncCalUi();
+        } else {
+          if (_S) _S.start = k;
+          const sd = document.getElementById('v3StartDate'), gs = document.getElementById('gStart');
+          if (sd) sd.value = k; if (gs) gs.value = k;
+          if (typeof window.saveState === 'function') window.saveState();
+          renderCalPopover(year, month);
+          if (typeof window.toast === 'function') window.toast(`Đã đặt Ngày bắt đầu: ${k.split('-').reverse().join('/')} (${rDays} ngày)`);
+        }
       };
     });
   }
@@ -9317,10 +9374,10 @@ body.trial-hard-locked #appShell {
     el.querySelectorAll('button[data-p100]').forEach(btn => {
       btn.onclick = () => {
         const p = SCHED_PRESETS_100.find(x => x.id === btn.dataset.p100);
-        if (!p || typeof S === 'undefined') return;
+        const _S = window.S; if (!p || !_S) return;
         activePresetId = p.id;
         localStorage.setItem('cg_active_preset', p.id);
-        S.cl = {
+        _S.cl = {
           hdr_bg: p.hdr_bg, hdr_fg: p.hdr_fg,
           n_bg: p.n_bg, n_fg: p.n_fg,
           d_bg: p.d_bg, d_fg: p.d_fg,
@@ -10325,16 +10382,10 @@ document.addEventListener('click', (e) => {
     document.querySelectorAll('#configTabs button[data-cfg]').forEach(b => {
       b.classList.toggle('active', b.dataset.cfg === target);
     });
-    document.querySelectorAll('#page-config .v3-wf-step').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.wfGo === target);
-    });
     // Trigger lazy renders when switching tabs
     if (target === 'roster' && typeof renderRoster === 'function') renderRoster();
     if (target === 'pw' && typeof renderPw === 'function') renderPw();
-    if (target === 'posts' && typeof renderPosts === 'function') renderPosts();
-    if (target === 'shifts' && typeof renderShifts === 'function') renderShifts();
-    if (target === 'virts' && typeof renderVirts === 'function') renderVirts();
-    if (target === 'general' && typeof renderGeneral === 'function') renderGeneral();
+    if (['posts','shifts','virts','general'].includes(target) && typeof window.renderSettings === 'function') window.renderSettings();
     if (target === 'colors' && typeof window.renderV11Customizer === 'function') window.renderV11Customizer();
   }
   window.showV3ConfigTab = showConfigTab;
@@ -10398,7 +10449,7 @@ document.addEventListener('click', (e) => {
     const sd = document.getElementById('v3StartDate');
     const dn = document.getElementById('v3DaysNum');
     const pv = document.getElementById('v3RangePreview');
-    if (typeof S === 'undefined') return;
+    if (typeof window.S === 'undefined') return;
     if (sd && !sd.value && S.start) sd.value = S.start;
     if (dn && (!dn.value || document.activeElement !== dn)) dn.value = Math.min(31, Math.max(1, parseInt(S.days, 10) || 7));
     const st = (sd && sd.value) || S.start || new Date().toISOString().slice(0,10);
@@ -10518,7 +10569,7 @@ document.addEventListener('click', (e) => {
       if (pt) {
         window.__admPlanTab = pt.dataset.planTab;
         document.querySelectorAll('#admPlanTabs .adm-plan-tab').forEach(x => x.classList.toggle('is-active', x === pt));
-        if (typeof renderAdminUsersList === 'function') renderAdminUsersList();
+        if (typeof window.renderAdminUsersList === 'function') window.renderAdminUsersList();
       }
     });
 
@@ -10526,7 +10577,7 @@ document.addEventListener('click', (e) => {
     const sd = document.getElementById('v3StartDate');
     const dn = document.getElementById('v3DaysNum');
     const applyRange = (daysVal) => {
-      if (typeof S === 'undefined') return;
+      if (typeof window.S === 'undefined') return;
       if (sd && sd.value) { S.start = sd.value; const gs = document.getElementById('gStart'); if (gs) gs.value = S.start; }
       const d = Math.min(31, Math.max(1, parseInt(daysVal || (dn && dn.value) || S.days, 10) || 7));
       S.days = d;
@@ -10543,14 +10594,14 @@ document.addEventListener('click', (e) => {
     const cutBtn = document.getElementById('v3BtnCutExact');
     if (cutBtn) cutBtn.onclick = () => {
       applyRange();
-      if (typeof generate === 'function') generate(true);
+      if (typeof window.generate === 'function') window.generate(true, true);
       syncV3RangeBar();
     };
 
     // UT1 / UT2 / CB lớp change handlers in roster table
     document.addEventListener('change', (e) => {
       const tr = e.target.closest('tr[data-ri]');
-      if (!tr || typeof S === 'undefined' || !S.roster) return;
+      if (!tr || !window.S || !window.S.roster) return;
       const r = S.roster[+tr.dataset.ri];
       if (!r) return;
       if (e.target.classList.contains('rut')) {
