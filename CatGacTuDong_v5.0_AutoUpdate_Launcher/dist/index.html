@@ -5345,24 +5345,48 @@ body.trial-hard-locked #appShell {
 
   // ---------- RENDER ----------
   function switchPage(page) {
+    let targetCfgSub = null;
+    let targetStSub = null;
+    if (['roster','pw','posts','shifts','virts','colors','general'].includes(page)) {
+      targetCfgSub = page;
+      page = 'config';
+    } else if (page === 'account') {
+      targetStSub = 'account';
+      page = 'settings';
+    }
     activePage = page;
     if ($('appShell')) $('appShell').classList.remove('sb-open');
-    const titles = { dashboard:'Tổng quan', schedule:'Lịch gác', roster:'Quân số & Vắng', pw:'Mật khẩu ngày', stats:'Thống kê & Báo cáo', guide:'Hướng dẫn sử dụng', units:'Quản lý Đơn vị', rbac:'Phê duyệt & Tài khoản', audit:'Nhật ký hệ thống', account:'Tài khoản của tôi', settings:'Cài đặt & 2FA' };
+    const titles = { dashboard:'Tổng quan', schedule:'Lịch gác', config:'Dữ liệu & Cấu hình', stats:'Thống kê & Báo cáo', guide:'Hướng dẫn sử dụng', units:'Quản lý Đơn vị', rbac:'Phê duyệt & Tài khoản', audit:'Nhật ký hệ thống', settings:'Cài đặt' };
     $('pageTitle').textContent = titles[page] || '';
     document.querySelectorAll('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-    ['dashboard','schedule','roster','pw','stats','guide','units','rbac','audit','account','settings'].forEach(p => { if ($('page-'+p)) $('page-'+p).classList.toggle('hidden', p !== page); });
+    ['dashboard','schedule','config','stats','guide','units','rbac','audit','settings'].forEach(p => {
+      if ($('page-'+p)) $('page-'+p).classList.toggle('hidden', p !== page);
+    });
+    // Ensure moved inner sections remain visible inside their mount containers
+    ['page-roster','page-pw','page-account'].forEach(id => {
+      const el = $(id);
+      if (el && el.closest('#page-config, #page-settings')) el.classList.remove('hidden');
+    });
     if (page==='dashboard') { renderDashboard(); renderDashDistribution(); renderDashOnlineUsers(); }
     if (page==='units') fetchUnits();
     if (page==='rbac' && typeof fetchCloudUsers==='function') fetchCloudUsers();
-    if (page==='account' && typeof refreshAccountPage==='function') refreshAccountPage();
     if (page==='rbac') { renderAdminUsers(); fetchRoleMatrix(); }
     if (page==='audit') { fetchAuditLogs(); renderAuditTable(); }
     if (page==='schedule') renderSchedule();
-    if (page==='roster') renderRoster();
-    if (page==='pw') renderPw();
+    if (page==='config') {
+      if (typeof renderRoster === 'function') renderRoster();
+      if (typeof renderPw === 'function') renderPw();
+      if (typeof renderSettings === 'function') renderSettings();
+      if (typeof window.showV3ConfigTab === 'function') window.showV3ConfigTab(targetCfgSub || window.__v3CurCfgTab || 'posts');
+    }
     if (page==='stats') renderStats();
-    if (page==='settings') renderSettings();
+    if (page==='settings') {
+      if (typeof renderSettings === 'function') renderSettings();
+      if (typeof refreshAccountPage === 'function') refreshAccountPage();
+      if (typeof window.showV3SettingsTab === 'function') window.showV3SettingsTab(targetStSub || window.__v3CurStTab || 'account');
+    }
   }
+  window.switchPage = switchPage;
 
   function updateBadges() {
     $('sbUnit').textContent = S.unit;
@@ -10283,6 +10307,7 @@ document.addEventListener('click', (e) => {
   }
 
   function showConfigTab(key) {
+    window.__v3CurCfgTab = key;
     const map = {
       posts: 'cfgMountPosts',
       shifts: 'cfgMountShifts',
@@ -10315,6 +10340,7 @@ document.addEventListener('click', (e) => {
   window.showV3ConfigTab = showConfigTab;
 
   function showSettingsTabV3(key) {
+    window.__v3CurStTab = key;
     const isSec = key === 'security';
     const acc = document.getElementById('st-account');
     const sec = document.getElementById('st-security');
@@ -10323,7 +10349,7 @@ document.addEventListener('click', (e) => {
     document.querySelectorAll('#settingsTabs button[data-st]').forEach(b => {
       b.classList.toggle('active', b.dataset.st === (isSec ? 'security' : 'account'));
     });
-    if (!isSec && typeof renderAccountPage === 'function') renderAccountPage();
+    if (!isSec && typeof refreshAccountPage === 'function') refreshAccountPage();
   }
   window.showV3SettingsTab = showSettingsTabV3;
 
