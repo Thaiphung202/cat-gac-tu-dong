@@ -3682,7 +3682,7 @@ body.role-viewer #st-colors .fx-card {
           <div class="colors-apply-bar" id="colorsApplyBar">
             <div class="colors-apply-status" id="colorsApplyStatus">
               <span class="cap-dot"></span>
-              <span id="colorsApplyText">Chọn mẫu, hiệu ứng, kiểu chữ hoặc màu sắc rồi bấm "Áp dụng giao diện" để lưu chính thức.</span>
+              <span id="colorsApplyText">Chọn mẫu, hiệu ứng, kiểu chữ hoặc màu sắc rồi bấm "Áp dụng giao diện" để lưu.</span>
             </div>
             <div class="colors-apply-actions">
               <button type="button" class="btn btn-sm" id="btnRevertColors">↺ Hoàn tác thử</button>
@@ -9439,14 +9439,14 @@ document.addEventListener('click', (e) => {
       btn.innerHTML = '✓ Áp dụng giao diện <span class="pro-mini">PRO</span>';
       st.className = 'colors-apply-status ' + (colorsDirty ? 'is-dirty' : 'is-preview');
       txt.textContent = colorsDirty
-        ? 'Bạn đang xem thử thay đổi chưa lưu — Bấm "Áp dụng giao diện" để nâng cấp Premium (50.000đ) và lưu chính thức.'
-        : 'Tài khoản Standard được chỉnh sửa xem thử thoải mái. Bấm "Áp dụng giao diện" sẽ mở mục nâng cấp Premium (50.000đ).';
+        ? 'Thay đổi đang ở chế độ xem thử (chưa lưu) — Nâng cấp Premium để áp dụng.'
+        : 'Chế độ xem thử — Nâng cấp Premium để lưu và áp dụng giao diện lịch gác.';
     } else {
       btn.innerHTML = '✓ Áp dụng giao diện';
       st.className = 'colors-apply-status ' + (colorsDirty ? 'is-dirty' : '');
       txt.textContent = colorsDirty
-        ? 'Có thay đổi chưa lưu — Bấm "Áp dụng giao diện" để lưu chính thức.'
-        : 'Đã đồng bộ giao diện hiện tại. Chỉnh xong bấm "Áp dụng giao diện" để lưu.';
+        ? 'Có thay đổi chưa lưu — Bấm "Áp dụng giao diện" để lưu.'
+        : 'Chọn mẫu hoặc màu sắc rồi bấm "Áp dụng giao diện" để lưu.';
     }
     if (rev) rev.disabled = !colorsDirty;
   };
