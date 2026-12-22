@@ -2404,6 +2404,9 @@ body[data-theme="light"] .mp-menu {
         <button class="btn btn-accent btn-block" id="btnCheckApproval" style="margin-bottom:8px">Kiểm tra lại trạng thái</button>
         <button class="btn btn-block" id="btnPendingLogout">Đăng xuất</button>
       </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.2);text-align:center;font-size:12.2px;color:#94a3b8">
+        Cần hỗ trợ / kích hoạt tài khoản? <a href="tel:0865277314" style="color:#38bdf8;font-weight:800;text-decoration:none;white-space:nowrap">☎ 0865.277.314</a>
+      </div>
     </div>
   </div>
 </div>
@@ -3892,12 +3895,17 @@ body[data-theme="light"] .mp-menu {
     if ($('btnPasteRoster')) $('btnPasteRoster').classList.toggle('hidden', !hasPerm('data.import'));
     if ($('btnAddPerson')) $('btnAddPerson').classList.toggle('hidden', !hasPerm('data.create'));
     const canExp = hasPerm('data.export');
-    ['btnExcel','btnExportPng','btnBackup','dqExcel','dqBackup'].forEach(id => {
+    ['btnExcel','btnExportPng','btnBackup','dqExcel','dqBackup','btnThemeToggle'].forEach(id => {
       const el = $(id); if (!el) return;
       el.classList.remove('hidden');
       el.classList.toggle('pre-locked', !canExp);
       el.dataset.preLock = canExp ? '' : '1';
     });
+    const _colorsTab = document.querySelector('button[data-st="colors"]');
+    if (_colorsTab) {
+      _colorsTab.classList.toggle('pre-locked', !canExp);
+      _colorsTab.dataset.preLock = canExp ? '' : '1';
+    }
     if ($('btnRestore')) $('btnRestore').classList.toggle('hidden', !hasPerm('data.import'));
     const admBtn = document.querySelector('button[data-st="admin"]');
     if (admBtn) admBtn.classList.toggle('hidden', !(IS_ADMIN_BUILD && (hasPerm('users.manage') || isSuperOrAdmin())));
@@ -4140,12 +4148,12 @@ body[data-theme="light"] .mp-menu {
     ].map(([k,v,col]) => `<div class="sec-row"><span>${k}</span><b style="color:${col}">${v}</b></div>`).join('');
 
     const items = auditCache.length ? auditCache.slice(0, 6).map(a => ({
-      ts: (a.created_at||'').slice(0,19).replace('T',' '),
+      ts: fmtVnTime(a.created_at),
       email: a.actor_email || '—',
       action: a.action,
       sev: a.severity || 'info'
     })) : localActivityLog.slice(0, 6).map(a => ({
-      ts: a.ts.slice(0,19).replace('T',' '),
+      ts: fmtVnTime(a.ts),
       email: a.email || '—',
       action: a.action + (a.detail ? ` — ${a.detail}` : ''),
       sev: a.severity || 'info'
@@ -4165,6 +4173,22 @@ body[data-theme="light"] .mp-menu {
       toast('Chưa tải được Nhật ký hệ thống (hãy chạy supabase_v3_enterprise.sql): ' + e.message, 'warn');
     }
   }
+  const fmtVnTime = (raw) => {
+    if (!raw) return '';
+    try {
+      const d = new Date(raw);
+      if (isNaN(d.getTime())) return String(raw).slice(0, 19).replace('T', ' ');
+      const parts = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).formatToParts(d);
+      const g = (t) => (parts.find(p => p.type === t) || {}).value || '';
+      return `${g('day')}/${g('month')}/${g('year')} ${g('hour')}:${g('minute')}:${g('second')}`;
+    } catch {
+      return String(raw).slice(0, 19).replace('T', ' ');
+    }
+  };
   function renderAuditTable() {
     const q = ($('auditSearch')?.value || '').trim().toLowerCase();
     const sev = $('auditSev')?.value || 'ALL';
@@ -4180,7 +4204,7 @@ body[data-theme="light"] .mp-menu {
     auditPage = Math.min(auditPage, maxP);
     const slice = filt.slice((auditPage - 1) * AUDIT_PAGE_SIZE, auditPage * AUDIT_PAGE_SIZE);
     $('auditBody').innerHTML = slice.map(r => `<tr>
-      <td style="font-size:11.5px;white-space:nowrap">${esc((r.created_at||'').slice(0,19).replace('T',' '))}</td>
+      <td style="font-size:11.5px;white-space:nowrap">${esc(fmtVnTime(r.created_at))}</td>
       <td style="text-align:left;font-weight:600">${esc(r.actor_email||'—')}</td>
       <td><span class="role-pill role-${esc(r.actor_role||'user')}">${esc(ROLE_LABELS[r.actor_role]||r.actor_role||'—')}</span></td>
       <td><span class="tag sev-${esc(r.severity||'info')}">${esc((r.severity||'info').toUpperCase())}</span></td>
@@ -4842,7 +4866,7 @@ body[data-theme="light"] .mp-menu {
       return `<tr>
         <td style="text-align:left;font-weight:600;color:var(--fg)">${esc(u.email)}</td>
         <td>${esc(nameParts)}</td>
-        <td><div class="role-cell-onl"><span class="onl-dot ${isUserOnline(u)?'is-on':'is-off'}" title="${esc(getOnlineTitle(u))}"></span><select class="adm-role-sel" data-uid="${esc(u.id)}" style="width:148px;padding:4px 6px;font-size:11.5px;border:1px solid var(--line)"${lockedSuper?' disabled':''}>${allowedRoles.map(r=>`<option value="${r}"${u.role===r?' selected':''}>${ROLE_LABELS[r]}</option>`).join('')}</select></div></td>
+        <td><div class="role-cell-onl"><span class="onl-dot ${isUserOnline(u)?'is-on':'is-off'}" title="${esc(getOnlineTitle(u))}"></span><select class="adm-role-sel" data-uid="${esc(u.id)}" style="width:148px;padding:4px 6px;font-size:11.5px;border:1px solid var(--line)"${lockedSuper?' disabled':''}>${allowedRoles.map(r=>{const _er=(!u.role||u.role==='user')?'editor':u.role;return `<option value="${r}"${_er===r?' selected':''}>${ROLE_LABELS[r]}</option>`;}).join('')}</select></div></td>
         <td><span class="tag tag-${esc(u.status)}">${stLabel}</span></td>
         <td style="white-space:nowrap">
           ${u.status!=='approved'&&!lockedSuper?`<button class="btn btn-sm btn-ok" data-ua="${esc(u.id)}:approved">Duyệt</button>`:''}
@@ -5315,7 +5339,7 @@ body[data-theme="light"] .mp-menu {
         sbSession = res; saveSession();
         const uid = res.user && res.user.id;
         const rows = await sbFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=id,email,full_name,unit,role,status', { token: res.access_token });
-        const prof = (rows && rows[0]) || { id: uid, email, role:'user', status:'pending' };
+        const prof = (rows && rows[0]) || { id: uid, email, role:'editor', status:'pending' };
         if (prof.status === 'blocked') { showAuthAlert('Tài khoản này đã bị Admin khóa quyền sử dụng.'); sbSession = null; saveSession(); return; }
         if (prof.status !== 'approved') {
           $('authFormPane').classList.add('hidden'); $('authPendingPane').classList.remove('hidden'); $('pendingEmail').textContent = email;
@@ -5670,9 +5694,14 @@ body[data-theme="light"] .mp-menu {
       try {
         if (ba) {
           const [id, st] = ba.dataset.ua.split(':');
+          const _uObj = (sbUsersCache || []).find(x => x.id === id);
+          const _patchBody = { status: st, updated_at: new Date().toISOString() };
+          if (st === 'approved' && (!_uObj || !_uObj.role || _uObj.role === 'user')) {
+            _patchBody.role = 'editor';
+          }
           await sbFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(id), {
             method:'PATCH', headers:{'Prefer':'return=minimal'},
-            body: JSON.stringify({ status:st, updated_at:new Date().toISOString() }),
+            body: JSON.stringify(_patchBody),
           });
           toast(st==='approved' ? 'Đã chấp nhận tài khoản!' : 'Đã khóa quyền tài khoản.');
           fetchCloudUsers();
@@ -8498,12 +8527,14 @@ document.addEventListener('click', (e) => {
           <div class="pm-row"><span style="color:#94a3b8">Số tài khoản</span><span style="display:flex;align-items:center;gap:6px"><b id="pmBankAcc" style="color:#38bdf8;letter-spacing:.04em;font-size:14px">0865277314</b><button type="button" class="pm-copy" id="pmCopyAcc">Sao chép</button></span></div>
           <div class="pm-row"><span style="color:#94a3b8">Chủ TK</span><b id="pmBankOwner" style="color:#fff">THAI VU KIM PHUNG</b></div>
           <div class="pm-row"><span style="color:#94a3b8">Số tiền</span><b id="pmAmount" style="color:#4ade80;font-size:14.5px">50.000đ</b></div>
-          <div class="pm-row"><span style="color:#94a3b8">Nội dung CK</span><span style="display:flex;align-items:center;gap:6px"><b id="pmMemo" style="color:#fde68a;font-size:12px">Nâng cấp bản Premium + Email của bạn</b><button type="button" class="pm-copy" id="pmCopyMemo">Sao chép</button></span></div>
+          <div class="pm-row"><span style="color:#94a3b8">Nội dung CK</span><span style="display:flex;align-items:center;gap:6px"><b id="pmMemo" style="color:#fde68a;font-size:12px">Nang cap Premium abcGmail.com</b><button type="button" class="pm-copy" id="pmCopyMemo">Sao chép</button></span></div>
+          <div style="font-size:10.8px;color:#94a3b8;line-height:1.35;margin-top:-2px">VD email <b>abc@gmail.com</b> → ghi <b style="color:#fde68a">Nang cap Premium abcGmail.com</b> (không dấu, bỏ <b>@</b>)</div>
         </div>
         <ul class="pm-benefits">
           <li>Xuất lịch gác ra <b>Excel (.xls)</b> &amp; <b>Ảnh (.png)</b> nét cao</li>
           <li><b>Sao lưu dữ liệu JSON</b> toàn bộ quân số &amp; lịch</li>
           <li><b>Phê duyệt lịch gác</b> &amp; xử lý đơn đổi ca / xin vắng</li>
+          <li><b>Tùy chỉnh giao diện</b> (Sáng/Tối) &amp; <b>màu sắc lịch gác</b></li>
         </ul>
       </div>
     </div>
@@ -8601,11 +8632,20 @@ document.addEventListener('click', (e) => {
     const modal = document.getElementById('premiumPayModal');
     if (!modal) return;
     const email = (window.currentUser && window.currentUser.email) || '';
-    const uidRaw = String((window.currentUser && window.currentUser.id) || '').replace(/-/g, '').toUpperCase();
-    const preCode = uidRaw.length >= 8 ? ('PRE' + uidRaw.slice(0, 8)) : '';
+    const emailNoAt = email
+      ? email.replace('@', 'Gmail').replace(/Gmailgmail/i, 'Gmail').replace(/@/g, '')
+      : '';
+    // Keep clean readable format: e.g. phung@gmail.com -> phungGmail.com (no @, no Vietnamese accents)
+    const fmtEmailForBank = (em) => {
+      if (!em) return 'abcGmail.com';
+      const parts = em.split('@');
+      if (parts.length !== 2) return em.replace(/[@\s]/g, '');
+      const dom = parts[1].charAt(0).toUpperCase() + parts[1].slice(1);
+      return parts[0] + dom;
+    };
     const memo = email
-      ? ('Nâng cấp bản Premium ' + email + (preCode ? ' ' + preCode : ''))
-      : 'Nâng cấp bản Premium + Email của bạn';
+      ? ('Nang cap Premium ' + fmtEmailForBank(email))
+      : 'Nang cap Premium abcGmail.com';
     const fnEl = document.getElementById('pmFeatureName');
     if (fnEl) fnEl.textContent = featureName || 'này';
     document.getElementById('pmBankName').textContent = cfg.bank;
@@ -8762,13 +8802,19 @@ document.addEventListener('click', (e) => {
   };
   setInterval(pollPending, 12000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pollPending(); });
-  // Gate approve buttons for Standard users
+  // Gate approve & Premium customization buttons for Standard users
   document.addEventListener('click', e => {
-    const btn = e.target.closest && e.target.closest('#btnAprSubmit, #btnAprApprove, #btnAprReject');
-    if (!btn) return;
-    if (typeof hasPerm === 'function' && !hasPerm('data.approve')) {
+    const aprBtn = e.target.closest && e.target.closest('#btnAprSubmit, #btnAprApprove, #btnAprReject');
+    if (aprBtn && typeof hasPerm === 'function' && !hasPerm('data.approve')) {
       e.preventDefault(); e.stopPropagation();
       window.openPremiumModal('Phê duyệt lịch & đổi ca');
+      return;
+    }
+    const custBtn = e.target.closest && e.target.closest('#btnThemeToggle, button[data-st="colors"]');
+    if (custBtn && typeof hasPerm === 'function' && !hasPerm('data.export')) {
+      e.preventDefault(); e.stopPropagation();
+      const label = custBtn.id === 'btnThemeToggle' ? 'Tùy chỉnh giao diện (Sáng / Tối)' : 'Tùy chỉnh lịch gác & màu sắc';
+      window.openPremiumModal(label);
     }
   }, true);
 })();
