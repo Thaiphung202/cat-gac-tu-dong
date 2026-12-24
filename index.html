@@ -1799,8 +1799,8 @@ body[data-theme="light"] .cal-popover {
 
 /* App FX Presets */
 
-/* === FX Paint Layer (on body[data-fx] to override body dark background !important) === */
-body[data-fx] {
+/* === FX Paint Layer (STRICTLY scoped to DARK mode so Light mode is never broken!) === */
+body:not([data-theme="light"])[data-fx] {
   background:
     radial-gradient(ellipse 75% 60% at 12% 10%, color-mix(in srgb, var(--neon-1, #38bdf8) 52%, transparent), transparent 62%),
     radial-gradient(ellipse 70% 55% at 88% 18%, color-mix(in srgb, var(--neon-2, #a855f7) 48%, transparent), transparent 62%),
@@ -1811,7 +1811,7 @@ body[data-fx] {
   background-attachment: fixed !important;
   transition: background .35s ease !important;
 }
-body[data-fx="arctic"] {
+body:not([data-theme="light"])[data-fx="arctic"] {
   --neon-1: #38bdf8;
   --neon-2: #67e8f9;
   background:
@@ -1819,7 +1819,7 @@ body[data-fx="arctic"] {
     radial-gradient(ellipse 70% 55% at 85% 22%, rgba(103, 232, 249, 0.50), transparent 62%),
     linear-gradient(145deg, #062b49 0%, #0c4a6e 52%, #083344 100%) !important;
 }
-body[data-fx="aurorapink"] {
+body:not([data-theme="light"])[data-fx="aurorapink"] {
   --neon-1: #f472b6;
   --neon-2: #c084fc;
   background:
@@ -1827,7 +1827,7 @@ body[data-fx="aurorapink"] {
     radial-gradient(ellipse 70% 55% at 84% 20%, rgba(192, 132, 252, 0.54), transparent 62%),
     linear-gradient(145deg, #3b0764 0%, #701a75 48%, #4a044e 100%) !important;
 }
-body[data-fx="gold"] {
+body:not([data-theme="light"])[data-fx="gold"] {
   --neon-1: #fbbf24;
   --neon-2: #f59e0b;
   background:
@@ -1835,7 +1835,7 @@ body[data-fx="gold"] {
     radial-gradient(ellipse 70% 55% at 86% 24%, rgba(245, 158, 11, 0.48), transparent 62%),
     linear-gradient(145deg, #451a03 0%, #78350f 52%, #422006 100%) !important;
 }
-body[data-fx="lite"] {
+body:not([data-theme="light"])[data-fx="lite"] {
   background: #0b1120 !important;
   animation: none !important;
 }
@@ -1843,27 +1843,34 @@ body[data-fx="lite"] .aurora-layer,
 body[data-fx="lite"] #bgParticles {
   display: none !important;
 }
-body[data-fx] .sidebar {
+body:not([data-theme="light"])[data-fx] .sidebar {
   background: color-mix(in srgb, var(--neon-1, #38bdf8) 12%, rgba(6, 12, 28, 0.80)) !important;
   border-right-color: color-mix(in srgb, var(--neon-1, #38bdf8) 32%, transparent) !important;
 }
-body[data-fx] .card,
-body[data-fx] .kpi {
+body:not([data-theme="light"])[data-fx] .card,
+body:not([data-theme="light"])[data-fx] .kpi {
   background: color-mix(in srgb, var(--neon-1, #38bdf8) 8%, rgba(11, 19, 38, 0.72)) !important;
   border-color: color-mix(in srgb, var(--neon-1, #38bdf8) 38%, rgba(148, 163, 184, .22)) !important;
   box-shadow: 0 8px 28px color-mix(in srgb, var(--neon-2, #a855f7) 18%, rgba(2, 6, 23, .30)) !important;
 }
-body[data-fx] .sidebar nav button.active,
-body[data-fx] .nav button.active,
-body[data-fx] .tab-btn.active,
-body[data-fx] .chip.active,
-body[data-fx] .btn-primary {
+body:not([data-theme="light"])[data-fx] .sidebar nav button.active,
+body:not([data-theme="light"])[data-fx] .nav button.active,
+body:not([data-theme="light"])[data-fx] .tab-btn.active,
+body:not([data-theme="light"])[data-fx] .chip.active,
+body:not([data-theme="light"])[data-fx] .btn-primary {
   background: linear-gradient(135deg, var(--neon-1, #38bdf8), var(--neon-2, #a855f7)) !important;
   border-color: transparent !important;
   box-shadow: 0 4px 18px color-mix(in srgb, var(--neon-1, #38bdf8) 46%, transparent) !important;
 }
 body[data-fx] #appShell .main {
   filter: none !important;
+}
+/* Gentle light-mode tint on background only (cards/sidebar/text stay crisp Light Mode!) */
+body[data-theme="light"][data-fx]:not([data-fx="lite"]) {
+  background:
+    radial-gradient(ellipse 75% 60% at 15% 10%, color-mix(in srgb, var(--neon-1, #38bdf8) 18%, transparent), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 20%, color-mix(in srgb, var(--neon-2, #a855f7) 16%, transparent), transparent 65%),
+    linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%) !important;
 }
 /* === end FX Paint Layer === */
 
