@@ -1799,13 +1799,59 @@ body[data-theme="light"] .cal-popover {
 
 /* App FX Presets */
 
-/* === v3.0.16: Wire --neon-1 / --neon-2 to real whole-app visual layers === */
-body[data-fx] #appShell {
-  background-image:
-    radial-gradient(ellipse 65% 50% at 15% 10%, color-mix(in srgb, var(--neon-1, #38bdf8) 22%, transparent), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 88% 18%, color-mix(in srgb, var(--neon-2, #a855f7) 20%, transparent), transparent 65%),
-    radial-gradient(ellipse 55% 40% at 50% 95%, color-mix(in srgb, var(--neon-1, #38bdf8) 12%, transparent), transparent 70%) !important;
-  transition: background-image .35s ease;
+/* === FX Paint Layer (on body[data-fx] to override body dark background !important) === */
+body[data-fx] {
+  background:
+    radial-gradient(ellipse 75% 60% at 12% 10%, color-mix(in srgb, var(--neon-1, #38bdf8) 52%, transparent), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 88% 18%, color-mix(in srgb, var(--neon-2, #a855f7) 48%, transparent), transparent 62%),
+    radial-gradient(ellipse 65% 50% at 50% 92%, color-mix(in srgb, var(--neon-1, #38bdf8) 36%, transparent), transparent 68%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--neon-1, #38bdf8) 28%, #071022),
+      color-mix(in srgb, var(--neon-2, #a855f7) 26%, #0b1630)) !important;
+  background-attachment: fixed !important;
+  transition: background .35s ease !important;
+}
+body[data-fx="arctic"] {
+  --neon-1: #38bdf8;
+  --neon-2: #67e8f9;
+  background:
+    radial-gradient(ellipse 75% 60% at 15% 12%, rgba(56, 189, 248, 0.58), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 85% 22%, rgba(103, 232, 249, 0.50), transparent 62%),
+    linear-gradient(145deg, #062b49 0%, #0c4a6e 52%, #083344 100%) !important;
+}
+body[data-fx="aurorapink"] {
+  --neon-1: #f472b6;
+  --neon-2: #c084fc;
+  background:
+    radial-gradient(ellipse 75% 60% at 16% 14%, rgba(244, 114, 182, 0.56), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 84% 20%, rgba(192, 132, 252, 0.54), transparent 62%),
+    linear-gradient(145deg, #3b0764 0%, #701a75 48%, #4a044e 100%) !important;
+}
+body[data-fx="gold"] {
+  --neon-1: #fbbf24;
+  --neon-2: #f59e0b;
+  background:
+    radial-gradient(ellipse 75% 60% at 14% 12%, rgba(251, 191, 36, 0.56), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 86% 24%, rgba(245, 158, 11, 0.48), transparent 62%),
+    linear-gradient(145deg, #451a03 0%, #78350f 52%, #422006 100%) !important;
+}
+body[data-fx="lite"] {
+  background: #0b1120 !important;
+  animation: none !important;
+}
+body[data-fx="lite"] .aurora-layer,
+body[data-fx="lite"] #bgParticles {
+  display: none !important;
+}
+body[data-fx] .sidebar {
+  background: color-mix(in srgb, var(--neon-1, #38bdf8) 12%, rgba(6, 12, 28, 0.80)) !important;
+  border-right-color: color-mix(in srgb, var(--neon-1, #38bdf8) 32%, transparent) !important;
+}
+body[data-fx] .card,
+body[data-fx] .kpi {
+  background: color-mix(in srgb, var(--neon-1, #38bdf8) 8%, rgba(11, 19, 38, 0.72)) !important;
+  border-color: color-mix(in srgb, var(--neon-1, #38bdf8) 38%, rgba(148, 163, 184, .22)) !important;
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--neon-2, #a855f7) 18%, rgba(2, 6, 23, .30)) !important;
 }
 body[data-fx] .sidebar nav button.active,
 body[data-fx] .nav button.active,
@@ -1814,21 +1860,12 @@ body[data-fx] .chip.active,
 body[data-fx] .btn-primary {
   background: linear-gradient(135deg, var(--neon-1, #38bdf8), var(--neon-2, #a855f7)) !important;
   border-color: transparent !important;
-  box-shadow: 0 4px 18px color-mix(in srgb, var(--neon-1, #38bdf8) 38%, transparent) !important;
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--neon-1, #38bdf8) 46%, transparent) !important;
 }
-body[data-fx] .card,
-body[data-fx] .kpi {
-  border-color: color-mix(in srgb, var(--neon-1, #38bdf8) 26%, rgba(148,163,184,.22)) !important;
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--neon-2, #a855f7) 10%, rgba(2,6,23,.28)) !important;
+body[data-fx] #appShell .main {
+  filter: none !important;
 }
-body[data-fx="lite"] #appShell {
-  background-image: none !important;
-}
-body[data-fx="lite"] .card,
-body[data-fx="lite"] .kpi {
-  box-shadow: none !important;
-}
-/* === end v3.0.16 FX wiring === */
+/* === end FX Paint Layer === */
 
 body[data-fx="lite"] .aurora-layer, body[data-fx="lite"] #bgParticles { display: none !important; }
 body[data-fx="cyber"] {}
@@ -5677,7 +5714,7 @@ body[data-fx] .auth-screen {
             const isv = !!svc[c.id];
             const isHl = hlName && v.trim().toLowerCase() === hlName.toLowerCase();
             const isDup = dupCells.has(`${di}:${si}:${c.id}`);
-            const bg = !v ? 'rgba(245,158,11,0.14)' : (isv ? cl.v_bg : `${c.col}${si%2?'18':'0d'}`);
+            const bg = !v ? 'rgba(245,158,11,0.14)' : (isv ? cl.v_bg : (_usePresetTint ? (s.k==='n' ? (cl.n_bg + '24') : (cl.d_bg + 'e6')) : `${c.col}${si%2?'18':'0d'}`));
             const fg = !v ? '#b45309' : (isv ? cl.v_fg : cl.cell_fg);
             const titleAttr = !v ? ' title="Ô trống: thiếu quân số phù hợp hoặc chưa bật Gác ảo khi thiếu"' : '';
             return `<td contenteditable="true" class="${isv?'virt':''}${!v?' cell-missing':''}${isHl?' hl':''}${isDup?' dup-cell':''}" data-di="${di}" data-si="${si}" data-cid="${c.id}"${titleAttr} style="background:${bg};color:${fg}">${esc(v)}</td>`;
@@ -9739,7 +9776,7 @@ body[data-fx] .auth-screen {
         <thead>
           <tr>
             <th style="background:${cl.hdr_bg};color:${cl.hdr_fg}">Ca trực</th>
-            ${posts.map(p => `<th style="background:${p.col||'#0284c7'};color:#fff">${String(p.g||'')} — ${String(p.n||'')}</th>`).join('')}
+            ${posts.map(p => `<th style="background:${cl.hdr_bg};color:${cl.hdr_fg};border-bottom:3px solid ${p.col||'#0284c7'}">${String(p.g||'')} — ${String(p.n||'')}</th>`).join('')}
             <th style="background:${cl.k_bg};color:${cl.k_fg}">Kiểm tra gác</th>
           </tr>
         </thead>
